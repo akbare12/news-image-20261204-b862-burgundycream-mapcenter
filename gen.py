@@ -104,9 +104,9 @@ LAND = [
 ]
 
 def draw_map(x, y, w, h):
-    card(x, y, w, h, fill=TEAL)
-    d.rounded_rectangle([x, y, x + w, y + 30], 10, fill=(10, 36, 42))
-    d.rectangle([x, y + 18, x + w, y + 30], fill=(10, 36, 42))
+    card(x, y, w, h, fill=(240, 228, 196))
+    d.rounded_rectangle([x, y, x + w, y + 30], 10, fill=BURG)
+    d.rectangle([x, y + 18, x + w, y + 30], fill=BURG)
     d.text((x + 12, y + 7), "WHERE IT HAPPENED — PINS 1–13", font=font(SANS_B, 13), fill=(255, 236, 200))
     d.text((x + w - 118, y + 7), "FRIDAY MAP", font=font(SANS_B, 13), fill=GOLD)
     mx, my, mw, mh = x + 8, y + 36, w - 16, h - 46
@@ -114,13 +114,13 @@ def draw_map(x, y, w, h):
         return (mx + (lon + 180) / 360 * mw, my + (76 - lat) / 132 * mh)
     for lon in range(-150, 181, 30):
         gx, _ = proj(lon, 0)
-        d.line([(gx, my), (gx, my + mh)], fill=(255, 255, 255, 26))
+        d.line([(gx, my), (gx, my + mh)], fill=(90, 60, 40, 40))
     for lat in range(-40, 71, 20):
         _, gy = proj(0, lat)
-        d.line([(mx, gy), (mx + mw, gy)], fill=(255, 255, 255, 26))
+        d.line([(mx, gy), (mx + mw, gy)], fill=(90, 60, 40, 40))
     for poly in LAND:
         pts = [proj(lon, lat) for lon, lat in poly]
-        d.polygon(pts, fill=(232, 214, 170), outline=(160, 120, 70))
+        d.polygon(pts, fill=TEAL_L, outline=(14, 60, 70))
     pins = {1: (141, -4), 2: (43, 55), 3: (52, 57), 4: (30, 31), 5: (58, 25),
             6: (12, 50), 7: (-98, 39), 8: (78, 21), 9: (-72, 33), 10: (-124, 38),
             11: (124, 34), 12: (131, 42), 13: (44, 20)}
@@ -130,13 +130,14 @@ def draw_map(x, y, w, h):
         pin_badge(px, py - 4, num, r=11)
 
 # Masthead
-d.text((14, 6), "THE WORLD IN ONE DAY", font=font(SANS_B, 15), fill=GOLD)
+d.rectangle([0, 0, W, 84], fill=CREAM)
+d.text((14, 6), "THE WORLD IN ONE DAY", font=font(SANS_B, 15), fill=BURG_L)
 title = "Friday 4 December 2026"
 tf = font(SERIF_B, 44)
-d.text(((W - d.textlength(title, font=tf)) / 2, 22), title, font=tf, fill=CREAM)
+d.text(((W - d.textlength(title, font=tf)) / 2, 22), title, font=tf, fill=BURG_D)
 sub = "32 stories · two-source verified · heroes + scenes pinned 1–13"
 sf = font(SANS_B, 13)
-d.text(((W - d.textlength(sub, font=sf)) / 2, 66), sub, font=sf, fill=(255, 220, 170))
+d.text(((W - d.textlength(sub, font=sf)) / 2, 66), sub, font=sf, fill=(120, 70, 40))
 d.line([(10, 82), (1014, 82)], fill=GOLD, width=2)
 
 # Left hero + scenes
@@ -170,20 +171,20 @@ scene(774, 690, 240, 162, 9, "MARKETS · CRYPTO", "Bitcoin tests $50,000",
 # Centre: map, wide hero, four scenes
 draw_map(260, 88, 504, 306)
 hx, hy, hw, hh = 260, 404, 504, 160
-card(hx, hy, hw, hh)
-d.rounded_rectangle([hx, hy, hx + 188, hy + hh], 10, fill=(30, 60, 110))
-d.rectangle([hx + 168, hy, hx + 188, hy + hh], fill=(30, 60, 110))
+card(hx, hy, hw, hh, fill=BURG)
+d.rounded_rectangle([hx, hy, hx + 188, hy + hh], 10, fill=(212, 160, 64))
+d.rectangle([hx + 168, hy, hx + 188, hy + hh], fill=(212, 160, 64))
 pin_badge(hx + 22, hy + 22, 7, r=13)
-d.text((hx + 42, hy + 14), "UNITED STATES · JOBS", font=font(SANS_B, 12), fill=WHITE)
-d.text((hx + 16, hy + 44), "−6,000", font=font(SERIF_B, 40), fill=WHITE)
-d.text((hx + 18, hy + 92), "NOV PAYROLLS", font=font(SANS_B, 12), fill=(255, 236, 200))
+d.text((hx + 42, hy + 14), "UNITED STATES · JOBS", font=font(SANS_B, 12), fill=BURG_D)
+d.text((hx + 16, hy + 44), "−6,000", font=font(SERIF_B, 40), fill=BURG_D)
+d.text((hx + 18, hy + 92), "NOV PAYROLLS", font=font(SANS_B, 12), fill=BURG_D)
 for i, bh in enumerate([30, 22, 38, 7]):
     bx = hx + 20 + i * 40
-    d.rectangle([bx, hy + hh - 14 - bh, bx + 24, hy + hh - 14], fill=GOLD if i == 3 else (150, 190, 230))
-text_block(hx + 202, hy + 12, "US payrolls fall 6,000 in November", font(SANS_B, 21), INK, hw - 216, 24, 2)
+    d.rectangle([bx, hy + hh - 14 - bh, bx + 24, hy + hh - 14], fill=BURG_L if i == 3 else (90, 50, 30))
+text_block(hx + 202, hy + 12, "US payrolls fall 6,000 in November", font(SANS_B, 21), CREAM, hw - 216, 24, 2)
 text_block(hx + 202, hy + 64, "Far below the +90,000 forecast. Unemployment fell 4.1% to 4.0% as the labour force shrank. October payrolls were revised to +144,000.",
-           font(SANS_R, 13), (62, 44, 44), hw - 216, 17, 4)
-d.text((hx + 202, hy + hh - 20), "Reuters · BLS — OFFICIAL", font=font(SANS_I, 11), fill=GREY)
+           font(SANS_R, 13), (245, 230, 205), hw - 216, 17, 4)
+d.text((hx + 202, hy + hh - 20), "Reuters · BLS — OFFICIAL", font=font(SANS_I, 11), fill=(230, 200, 170))
 
 scene(260, 574, 247, 130, 10, "TECH · OPENAI", "OpenAI revenue flat at ~$50bn a year",
       "WSJ Fri: annualised revenue to end-Nov ~$50bn, flat ~2 months, ~20% below Q4 target; Nvidia fell ~4% early.",
@@ -220,8 +221,8 @@ ALSO = [
     "31 Sensex +429.57 (+0.52%) to 83,796.94; Nifty 25,698.90 — HBL·TradeBrains",
     "32 STOXX 600 −0.25% to 654.91 at 08:00 GMT after 6 up sessions — Reuters·Sharecast",
 ]
-card(10, 860, 1004, 100, fill=CREAM_D)
-d.text((18, 864), "ALSO FRIDAY — 19 MORE STORIES (14–32)", font=font(SANS_B, 12), fill=BURG_L)
+card(10, 860, 1004, 100, fill=(58, 10, 20))
+d.text((18, 864), "ALSO FRIDAY — 19 MORE STORIES (14–32)", font=font(SANS_B, 12), fill=GOLD)
 col_w = 196
 for idx, item in enumerate(ALSO):
     col, row = divmod(idx, 4)
@@ -233,16 +234,16 @@ for idx, item in enumerate(ALSO):
     cy = 880 + row * 19
     lines = wrap(item, font(SANS_R, 9), col_w - 4)[:2]
     for j, ln in enumerate(lines):
-        d.text((cx, cy + j * 10), ln, font=font(SANS_R, 9), fill=INK)
+        d.text((cx, cy + j * 10), ln, font=font(SANS_R, 9), fill=CREAM)
 
 # Date check + ticker
-d.rounded_rectangle([10, 966, 1014, 1016], 8, fill=(20, 6, 10))
+d.rounded_rectangle([10, 966, 1014, 1016], 8, fill=CREAM_D)
 d.text((16, 969), "DATE CHECK — Thu 3 Dec, NOT Friday news: González returns to Venezuela · Carney misses 2030 emissions target · Kyiv mall strike kills 4 · Nepal 3,915 missing declared dead",
-       font=font(SANS_B, 10.5 if False else 10), fill=(255, 214, 150))
+       font=font(SANS_B, 10.5 if False else 10), fill=BURG_D)
 d.text((16, 983), "Also 3 Dec: WMO El Niño warning · Kim Jong Un leaves China · Gaza 500-troop talk · CARE Nyala drone · UBS billionaires report · Europa Clipper flyby · one-tanker Hormuz claim",
-       font=font(SANS_R, 10), fill=(240, 220, 200))
+       font=font(SANS_R, 10), fill=INK)
 d.text((16, 998), "TICKER (Fri snapshot): BTC ~$51,100 tested $50k · RBI repo 6.00% · US payrolls −6,000 · Sensex 83,796.94 +0.52% · STOXX 600 654.91 −0.25% · Sources on every card",
-       font=font(SANS_B, 10), fill=GOLD)
+       font=font(SANS_B, 10), fill=BURG_L)
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
 img.save(out, optimize=True)
